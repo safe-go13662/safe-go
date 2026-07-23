@@ -1,68 +1,127 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-TW">
 <head>
-  <meta charset="utf-8">
-  <title>放心 GO</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
-  <style>
-    body { margin: 0; font-family: sans-serif; }
-    #map { height: 100vh; }
-    .panel {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      background: white;
-      padding: 10px;
-      border-radius: 10px;
-      z-index: 999;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
-    }
-    button {
-      padding: 8px;
-      margin-top: 5px;
-      width: 100%;
-    }
-  </style>
-</head>
-<body>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>放心 GO | Safe GO</title>
 
-<div class="panel">
-  <h3>🧭 放心 GO</h3>
-  <button onclick="findMe()">📍 定位我的位置</button>
-  <button onclick="findYouBike()">🚲 找附近 YouBike</button>
-</div>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+
+    <style>
+        body{
+            margin:0;
+            font-family:Arial, Helvetica, sans-serif;
+            background:#f5f5f5;
+        }
+header{
+    background:#2E8B57;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+header h1{
+    margin:0;
+    font-size:30px;
+}
+
+header p{
+    margin-top:10px;
+    font-size:16px;
+}
+
+        #map{
+            height:70vh;
+        }
+
+        .menu{
+            display:grid;
+            grid-template-columns:repeat(2,1fr);
+            gap:10px;
+            padding:15px;
+        }
+
+        button{
+            padding:15px;
+            font-size:18px;
+            border:none;
+            border-radius:12px;
+            cursor:pointer;
+            background:#2E8B57;
+            color:white;
+        }
+
+        button:hover{
+            background:#3CB371;
+        }
+    </style>
+</head>
+
+<body>
+<header>
+    <h1>🚲 放心 GO</h1>
+    <p>陪伴孩子長大，幫助家庭放手，讓科技回到生活的工具。</p>
+</header>
 
 <div id="map"></div>
 
-<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
-<script>
-let map = L.map('map').setView([25.0330, 121.5654], 13);
+<div class="menu">
 
-// OpenStreetMap
-L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-  attribution: '© OpenStreetMap'
+<button onclick="findMe()">📍 我的位置</button>
+
+<button onclick="alert('Sprint 2 加入')">🚲 附近 YouBike</button>
+
+<button onclick="alert('Sprint 2 加入')">📚 找圖書館</button>
+
+<button onclick="alert('Sprint 2 加入')">🚌 大眾運輸</button>
+<button onclick="goTaoyuan()">
+🌸 桃園探索
+</button>
+</div>
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<script>
+function goTaoyuan(){
+
+    map.setView([24.989,121.313],14);
+
+    L.marker([24.989,121.313])
+    .addTo(map)
+    .bindPopup("桃園火車站")
+    .openPopup();
+
+}    
+
+let map=L.map('map').setView([25.0330,121.5654],13);
+
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
+attribution:'© OpenStreetMap'
 }).addTo(map);
 
-let userMarker;
+let marker;
 
-function findMe() {
-  navigator.geolocation.getCurrentPosition(pos => {
-    let lat = pos.coords.latitude;
-    let lng = pos.coords.longitude;
+function findMe(){
 
-    map.setView([lat, lng], 15);
+navigator.geolocation.getCurrentPosition(function(position){
 
-    if (userMarker) map.removeLayer(userMarker);
+let lat=position.coords.latitude;
+let lng=position.coords.longitude;
 
-    userMarker = L.marker([lat, lng]).addTo(map)
-      .bindPopup("📍 你在這裡").openPopup();
-  });
+map.setView([lat,lng],16);
+
+if(marker){
+map.removeLayer(marker);
 }
 
-function findYouBike() {
-  alert("下一步我們會加入 YouBike 資料（Phase 2）");
+marker=L.marker([lat,lng]).addTo(map)
+.bindPopup("📍 目前位置")
+.openPopup();
+
+});
+
 }
+
 </script>
 
 </body>
